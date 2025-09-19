@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\config.ini" />
+    <None Remove="Assets\images\iconAtras.png" />
+    <None Remove="Assets\images\iconConfig.png" />
+    <None Remove="Assets\images\iconInfo.png" />
+    <None Remove="Assets\images\iconPaciente.png" />
+    <None Remove="Assets\images\iconPacientes.png" />
+    <None Remove="Assets\images\iconReportes.png" />
+    <None Remove="Assets\images\logo.png" />
+    <None Remove="Assets\images\splash.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\config.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\images\iconAtras.png" />
+    <Resource Include="Assets\images\iconConfig.png" />
+    <Resource Include="Assets\images\iconInfo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.39" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="7.0.0" />
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.17" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.8.116" />
+    <PackageReference Include="System.Data.SQLite" Version="1.0.118" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\images\iconPaciente.png" />
+    <Resource Include="Assets\images\iconPacientes.png" />
+    <Resource Include="Assets\images\iconReportes.png" />
+    <Resource Include="Assets\images\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\images\splash.png" />
+  </ItemGroup>
+
+</Project>

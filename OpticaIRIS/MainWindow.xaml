@@ -1,0 +1,88 @@
+﻿<Window x:Class="OpticaIRIS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OpticaIRIS"
+        xmlns:vm="clr-namespace:OpticaIRIS.ViewModels"
+        xmlns:v="clr-namespace:OpticaIRIS.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    
+    <Window.Background>
+        <DrawingBrush TileMode="Tile" Viewport="0,0,30,30" ViewportUnits="Absolute" Viewbox="0,0,30,30" ViewboxUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFF0F8FF">
+                        <GeometryDrawing.Geometry>
+                            <EllipseGeometry RadiusX="60.0" RadiusY="60.0" />
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing>
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="#4393ac" Thickness="1" />
+                        </GeometryDrawing.Pen>
+                        <GeometryDrawing.Geometry>
+                            <GeometryGroup>
+                                <LineGeometry StartPoint="30,0" EndPoint="0,30" />
+                            </GeometryGroup>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+    </Window.Background>
+    <Window.DataContext>
+        <vm:OpticaViewModel/>
+    </Window.DataContext>
+    <ContentControl>
+        <ContentControl.Style>
+            <Style TargetType="{x:Type ContentControl}">
+                <Style.Triggers>
+                    <DataTrigger Value="{x:Static v:Vista.Main}" Binding="{Binding Ventana}">
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <v:MainView />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                    <DataTrigger Value="{x:Static v:Vista.AgregarPaciente}" Binding="{Binding Ventana}">
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <v:AgregarPacienteView />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                    <DataTrigger Value="{x:Static v:Vista.VerPacientes}" Binding="{Binding Ventana}">
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <v:VerPacientesView />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                    <DataTrigger Value="{x:Static v:Vista.AcercaDe}" Binding="{Binding Ventana}">
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <v:AcercaDeView />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                    <DataTrigger Value="{x:Static v:Vista.Ajustes}" Binding="{Binding Ventana}">
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <v:AjustesView />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                    <DataTrigger Value="{x:Static v:Vista.VerPaciente}" Binding="{Binding Ventana}">
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <v:VerPacienteView />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ContentControl.Style>
+    </ContentControl>
+</Window>

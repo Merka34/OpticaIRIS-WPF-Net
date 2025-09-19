@@ -1,0 +1,273 @@
+﻿<UserControl x:Class="OpticaIRIS.Views.VerPacienteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:OpticaIRIS.Views"
+             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors" 
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <ScrollViewer>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Image Margin="10" HorizontalAlignment="Right" VerticalAlignment="Top" Grid.RowSpan="2" Width="300" Height="100" Source="/Assets/images/logo.png" />
+            <DockPanel>
+                <Button Margin="10" Background="#FF8B0000" Foreground="#FFFFFFFF" Width="150" Command="{Binding VerPacientesDesdePacienteCommand}">⇦ Retroceder</Button>
+                <TextBlock />
+            </DockPanel>
+            <DockPanel Background="#FFADD8E6">
+                <behaviors:Interaction.Triggers>
+                    <behaviors:EventTrigger EventName="MouseEnter">
+                        <behaviors:InvokeCommandAction Command="{Binding MensajePausarCommand}" />
+                    </behaviors:EventTrigger>
+                    <behaviors:EventTrigger EventName="MouseLeave">
+                        <behaviors:InvokeCommandAction Command="{Binding MensajeBorrarCommand}" />
+                    </behaviors:EventTrigger>
+                </behaviors:Interaction.Triggers>
+                <FrameworkElement.Resources>
+                    <ResourceDictionary>
+                        <Style x:Key="{x:Type DockPanel}" TargetType="{x:Type DockPanel}">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Value="0" Binding="{Binding idMensaje}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ResourceDictionary>
+                </FrameworkElement.Resources>
+                <Button DockPanel.Dock="Right" Width="40" Margin="10" FontSize="25" Background="#FFDB7093" Foreground="#FFFFFFFF" Command="{Binding CerrarMensajeCommand}">X</Button>
+                <Button DockPanel.Dock="Right" Foreground="#FFFFFFFF" Background="#FF90EE90" Width="150" Margin="10" FontSize="25" Content="Confirmar" Command="{Binding EliminarPacienteCommand}">
+                    <FrameworkElement.Resources>
+                        <ResourceDictionary>
+                            <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Value="4" Binding="{Binding idMensaje}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                </Button>
+                <TextBlock FontSize="25" VerticalAlignment="Center" Text="{Binding Mensaje}">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                <Style.Triggers>
+                  <DataTrigger Value="1" Binding="{Binding idMensaje}">
+                    <Setter Property="Foreground" Value="#FF008000" />
+                  </DataTrigger>
+                  <DataTrigger Value="2" Binding="{Binding idMensaje}">
+                    <Setter Property="Foreground" Value="#FFFF0000" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+                </TextBlock>
+            </DockPanel>
+            <StackPanel Name="stckControl" Grid.Row="1" Margin="5">
+                <FrameworkElement.Resources>
+                    <ResourceDictionary>
+                        <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}">
+                            <Setter Property="FontSize" Value="15" />
+                            <Setter Property="Margin" Value="2" />
+                        </Style>
+                        <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                            <Setter Property="FontSize" Value="15" />
+                        </Style>
+                        <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}">
+                            <Setter Property="FontSize" Value="15" />
+                        </Style>
+                    </ResourceDictionary>
+                </FrameworkElement.Resources>
+                <DockPanel>
+                    <TextBlock>Fecha:</TextBlock>
+                    <DatePicker Width="300px" SelectedDate="{Binding Paciente.Fecha}">
+                        <FrameworkElement.Resources>
+                            <ResourceDictionary>
+                                <Style x:Key="{x:Type DatePickerTextBox}" TargetType="{x:Type DatePickerTextBox}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate>
+                                                <TextBox Name="PART_TextBox" Text="{Binding Path=SelectedDate, StringFormat={}{0:dd/MMM/yyy}, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}" />
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ResourceDictionary>
+                        </FrameworkElement.Resources>
+                    </DatePicker>
+                    <TextBlock />
+                </DockPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".2*" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width=".2*" />
+                        <ColumnDefinition Width=".2*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock HorizontalAlignment="Right">Nombre:</TextBlock>
+                    <TextBox Grid.Column="1" MaxLength="80" Text="{Binding Paciente.Nombre}" />
+                    <TextBlock Grid.Column="2" HorizontalAlignment="Right">Edad:</TextBlock>
+                    <TextBox Grid.Column="3" DockPanel.Dock="Right" Width="80px" Text="{Binding Paciente.Edad}" />
+                </Grid>
+                <Grid>
+                    <FrameworkElement.Resources>
+                        <ResourceDictionary>
+                            <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                                <Setter Property="HorizontalAlignment" Value="Right" />
+                                <Setter Property="FontSize" Value="15" />
+                            </Style>
+                        </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".6*" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width=".7*" />
+                        <ColumnDefinition Width=".6*" />
+                        <ColumnDefinition Width=".6*" />
+                        <ColumnDefinition Width=".7*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock>Dirección:</TextBlock>
+                    <TextBox Grid.Column="1" MaxLength="100" MinWidth="100px" Text="{Binding Paciente.Direccion}" />
+                    <TextBlock Grid.Column="2">Código Postal:</TextBlock>
+                    <TextBox Grid.Column="3" MaxLength="8" MinWidth="100px" Text="{Binding Paciente.Cp}" />
+                    <TextBlock Grid.Column="4">Teléfono:</TextBlock>
+                    <TextBox Grid.Column="5" MaxLength="20" MinWidth="100px" Text="{Binding Paciente.Telefono}" />
+                </Grid>
+                <Line Margin="0 10" />
+                <UniformGrid Margin="40 0 0 0" Columns="8" Rows="3">
+                    <FrameworkElement.Resources>
+                        <ResourceDictionary>
+                            <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                                <Setter Property="FontSize" Value="15" />
+                                <Setter Property="HorizontalAlignment" Value="Center" />
+                            </Style>
+                        </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                    <TextBlock />
+                    <TextBlock>ESFÉRICO</TextBlock>
+                    <TextBlock>CILÍNDRICO</TextBlock>
+                    <TextBlock>EJE</TextBlock>
+                    <TextBlock>ADICIÓN</TextBlock>
+                    <TextBlock>A.P.</TextBlock>
+                    <TextBlock>D.I.</TextBlock>
+                    <TextBlock>A.D.</TextBlock>
+                    <TextBlock HorizontalAlignment="Right" Margin="0 0 5 0">O.D.</TextBlock>
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Esferico}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Cilindrico}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Eje}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Adicion}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Ap}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Di}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoDerecho.Ad}" />
+                    <TextBlock HorizontalAlignment="Right" Margin="0 0 5 0">O.I.</TextBlock>
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Esferico}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Cilindrico}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Eje}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Adicion}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Ap}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Di}" />
+                    <TextBox MaxLength="20" Text="{Binding OjoIzquierdo.Ad}" />
+                </UniformGrid>
+                <DockPanel Name="helperWidth" Margin="15 5">
+                    <TextBlock DockPanel.Dock="Top">Observaciones:</TextBlock>
+                    <TextBox MaxLength="1000" TextWrapping="Wrap" Text="{Binding RegistroOjos.Observaciones}" />
+                </DockPanel>
+                <DockPanel Name="helperWidth2" Margin="15 5">
+                    <TextBlock DockPanel.Dock="Top">Notas:</TextBlock>
+                    <TextBox MaxLength="1000" TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding RegistroOjos.Notas}" />
+                </DockPanel>
+                <Line Stroke="#FF000000" Margin="0 10" X1="0" X2="{Binding ElementName=helperWidth, Path=ActualWidth}" />
+                <DockPanel HorizontalAlignment="Center">
+                    <CheckBox Content="Lentes de Contacto" Margin="10 0" IsChecked="{Binding IsLentesContacto}">
+                        <FrameworkElement.Resources>
+                            <ResourceDictionary>
+                                <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}">
+                                    <Setter Property="FontSize" Value="15" />
+                                    <Setter Property="FontWeight" Value="normal" />
+                                    <Style.Triggers>
+                                        <DataTrigger Value="True" Binding="{Binding IsLentesContacto}">
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ResourceDictionary>
+                        </FrameworkElement.Resources>
+                    </CheckBox>
+                </DockPanel>
+                <Line Stroke="#FF000000" Margin="0 10" X1="0" X2="{Binding ElementName=helperWidth, Path=ActualWidth}" />
+                <DockPanel>
+                    <FrameworkElement.Resources>
+                        <ResourceDictionary>
+                            <Style x:Key="{x:Type DockPanel}" TargetType="{x:Type DockPanel}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Value="True" Binding="{Binding IsLentesContacto}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                    <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" FontSize="20">Lentes de Contacto</TextBlock>
+                    <UniformGrid Margin="40 0 0 0" DockPanel.Dock="Top" Columns="7" Rows="3">
+                        <FrameworkElement.Resources>
+                            <ResourceDictionary>
+                                <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                                    <Setter Property="FontSize" Value="15" />
+                                    <Setter Property="HorizontalAlignment" Value="Center" />
+                                </Style>
+                            </ResourceDictionary>
+                        </FrameworkElement.Resources>
+                        <TextBlock />
+                        <TextBlock>ESFERICO</TextBlock>
+                        <TextBlock>CILINDRICO</TextBlock>
+                        <TextBlock>EJE</TextBlock>
+                        <TextBlock>ADICION</TextBlock>
+                        <TextBlock>D.I.A.</TextBlock>
+                        <TextBlock>C.B.</TextBlock>
+                        <TextBlock HorizontalAlignment="Right" Margin="0 0 5 0">O.D.</TextBlock>
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoDer.Esferico}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoDer.Cilindrico}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoDer.Eje}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoDer.Adicion}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoDer.Dia}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoDer.Cb}" />
+                        <TextBlock HorizontalAlignment="Right" Margin="0 0 5 0">O.I.</TextBlock>
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoIzq.Esferico}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoIzq.Cilindrico}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoIzq.Eje}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoIzq.Adicion}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoIzq.Dia}" />
+                        <TextBox MaxLength="45" Text="{Binding LenteContactoIzq.Cb}" />
+                    </UniformGrid>
+                    <DockPanel Margin="15 5">
+                        <TextBlock DockPanel.Dock="Top">Observaciones:</TextBlock>
+                        <TextBox TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding RegistroLentesContacto.Observaciones}" />
+                    </DockPanel>
+                </DockPanel>
+                <UniformGrid Columns="3">
+                    <FrameworkElement.Resources>
+                        <ResourceDictionary>
+                            <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}">
+                                <Setter Property="Padding" Value="5" />
+                                <Setter Property="FontSize" Value="15" />
+                                <Setter Property="Margin" Value="15 5" />
+                            </Style>
+                        </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                    <Button Background="#FF006400" Foreground="#FFFFFFFF" Command="{Binding ActualizarPacienteCommand}">Actualizar ↺</Button>
+                    <Button Background="#FF00008B" Foreground="#FFFFFFFF" Command="{Binding ImprimirCommand}">Imprimir 🖶</Button>
+                    <Button Background="#FF8B0000" Foreground="#FFFFFFFF" Command="{Binding VerEliminarPacienteCommand}">Eliminar ╳</Button>
+                </UniformGrid>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
